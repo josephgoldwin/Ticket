@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Ticket</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#0f2027,#203a43,#2c5364);
+    margin: 0;
+}
+
+header{
+    background: linear-gradient(to right,#FFD700,#FFB700);
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+}
+
+footer{
+    background:#333;
+    color: gold;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+form{
+    background:white;
+    padding: 25px;
+    width: 360px;
+    margin:auto;
+    margin-top: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+h3{
+    text-align:center;
+    color:#2c5364;
+}
+
+input, select{
+    width:100%;
+    padding: 10px;
+    margin: 7px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+    outline:none;
+}
+
+input:focus, select:focus{
+    border-color:#2196F3;
+    box-shadow:0 0 5px #2196F3;
+}
+
+button{
+    background: linear-gradient(to right,#2196F3,#00BCD4);
+    color:white;
+    padding:12px;
+    border:none;
+    width:100%;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background: linear-gradient(to right,#00BCD4,#2196F3);
+}
+
+a{
+    display:block;
+    text-align:center;
+    margin-top:12px;
+    text-decoration:none;
+    color:#2196F3;
+    font-weight:bold;
+}
+
+a:hover{
+    color:#0d47a1;
+}
+</style>
+</head>
+<body>
+
+<header>🚌 GOLD BUS TICKET BOOKING</header>
+
+<form method="post">
+{% csrf_token %}
+<h3>Add Ticket</h3>
+
+<input name="uname" placeholder="Name" required>
+<input name="age" placeholder="Age" required>
+
+<!-- Gender Dropdown -->
+<select name="gender" required>
+<option value="">-- Select Gender --</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<!-- Start From -->
+<select name="start_from" required>
+<option value="">-- Start From (District) --</option>
+<option>Ariyalur</option>
+<option>Chengalpattu</option>
+<option>Chennai</option>
+<option>Coimbatore</option>
+<option>Cuddalore</option>
+<option>Dharmapuri</option>
+<option>Dindigul</option>
+<option>Erode</option>
+<option>Kallakurichi</option>
+<option>Kanchipuram</option>
+<option>Kanyakumari</option>
+<option>Karur</option>
+<option>Krishnagiri</option>
+<option>Madurai</option>
+<option>Mayiladuthurai</option>
+<option>Nagapattinam</option>
+<option>Namakkal</option>
+<option>Nilgiris</option>
+<option>Perambalur</option>
+<option>Pudukkottai</option>
+<option>Ramanathapuram</option>
+<option>Ranipet</option>
+<option>Salem</option>
+<option>Sivagangai</option>
+<option>Tenkasi</option>
+<option>Thanjavur</option>
+<option>Theni</option>
+<option>Thoothukudi</option>
+<option>Tiruchirappalli</option>
+<option>Tirunelveli</option>
+<option>Tirupathur</option>
+<option>Tiruppur</option>
+<option>Tiruvallur</option>
+<option>Tiruvannamalai</option>
+<option>Tiruvarur</option>
+<option>Vellore</option>
+<option>Viluppuram</option>
+<option>Virudhunagar</option>
+</select>
+
+<!-- Stop To -->
+<select name="stop_to" required>
+<option value="">-- Stop To (District) --</option>
+<option>Ariyalur</option>
+<option>Chengalpattu</option>
+<option>Chennai</option>
+<option>Coimbatore</option>
+<option>Cuddalore</option>
+<option>Dharmapuri</option>
+<option>Dindigul</option>
+<option>Erode</option>
+<option>Kallakurichi</option>
+<option>Kanchipuram</option>
+<option>Kanyakumari</option>
+<option>Karur</option>
+<option>Krishnagiri</option>
+<option>Madurai</option>
+<option>Mayiladuthurai</option>
+<option>Nagapattinam</option>
+<option>Namakkal</option>
+<option>Nilgiris</option>
+<option>Perambalur</option>
+<option>Pudukkottai</option>
+<option>Ramanathapuram</option>
+<option>Ranipet</option>
+<option>Salem</option>
+<option>Sivagangai</option>
+<option>Tenkasi</option>
+<option>Thanjavur</option>
+<option>Theni</option>
+<option>Thoothukudi</option>
+<option>Tiruchirappalli</option>
+<option>Tirunelveli</option>
+<option>Tirupathur</option>
+<option>Tiruppur</option>
+<option>Tiruvallur</option>
+<option>Tiruvannamalai</option>
+<option>Tiruvarur</option>
+<option>Vellore</option>
+<option>Viluppuram</option>
+<option>Virudhunagar</option>
+</select>
+
+<input name="amount" placeholder="Amount" required>
+
+<button>Save</button>
+<a href="/">Back</a>
+</form>
+
+<footer>© 2026 Gold Bus Ticket Booking</footer>
+</body>
+</html>

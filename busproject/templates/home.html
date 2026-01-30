@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gold Bus Ticket Booking</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;margin:0}
+
+/* Header */
+header{
+background:linear-gradient(to right,#FFD700,#FFB700);
+color:black;
+padding:15px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+/* Footer */
+footer{
+background:#333;
+color:gold;
+text-align:center;
+padding:10px;
+position:fixed;
+bottom:0;
+width:100%;
+}
+
+/* Content */
+.container{width:90%;margin:auto;margin-top:20px;margin-bottom:60px;}
+table{width:100%;border-collapse:collapse;background:white;}
+th,td{padding:10px;border:1px solid #ddd;text-align:center;}
+th{background:#FFD700;color:black;}
+a{padding:6px 10px;background:#2196F3;color:white;text-decoration:none;border-radius:5px;}
+a.delete{background:red;}
+.top{margin:20px 0;}
+</style>
+</head>
+
+<body>
+
+<header>
+🚌 GOLD BUS TICKET BOOKING
+</header>
+
+<div class="container">
+<h2>Bus Ticket Data</h2>
+
+<div class="top">
+<a href="/insert/">Add Ticket</a>
+</div>
+
+<table>
+<tr>
+<th>ID</th><th>Name</th><th>Age</th><th>Gender</th>
+<th>From</th><th>To</th><th>Amount</th><th>Date</th><th>Action</th>
+</tr>
+
+{% for i in data %}
+<tr>
+<td>{{i.id}}</td>
+<td>{{i.uname}}</td>
+<td>{{i.age}}</td>
+<td>{{i.gender}}</td>
+<td>{{i.start_from}}</td>
+<td>{{i.stop_to}}</td>
+<td>{{i.amount}}</td>
+<td>{{i.ticket_date}}</td>
+<td>
+<a href="/update/{{i.id}}/">Edit</a>
+<a href="/delete/{{i.id}}/" class="delete">Delete</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<footer>
+© 2026 Gold Bus Ticket Booking | All Rights Reserved
+</footer>
+
+</body>
+</html>

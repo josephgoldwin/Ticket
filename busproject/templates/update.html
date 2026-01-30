@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Update Ticket</title>
+<style>
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to right,#0f2027,#203a43,#2c5364);
+    margin:0;
+}
+
+form{
+    background:white;
+    padding:25px;
+    width:360px;
+    margin:auto;
+    margin-top:40px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h3{
+    text-align:center;
+    color:#2c5364;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin:7px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+    outline:none;
+}
+
+input:focus,select:focus{
+    border-color:#2196F3;
+    box-shadow:0 0 5px #2196F3;
+}
+
+button{
+    background:linear-gradient(to right,#2196F3,#00BCD4);
+    color:white;
+    padding:12px;
+    border:none;
+    width:100%;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:linear-gradient(to right,#00BCD4,#2196F3);
+}
+
+a{
+    display:block;
+    text-align:center;
+    margin-top:12px;
+    text-decoration:none;
+    color:#2196F3;
+    font-weight:bold;
+}
+
+a:hover{
+    color:#0d47a1;
+}
+</style>
+</head>
+<body>
+
+<form method="post">
+{% csrf_token %}
+<h3>Update Ticket</h3>
+
+<input name="uname" value="{{bus.uname}}" required>
+<input name="age" value="{{bus.age}}" required>
+
+<!-- Gender Dropdown -->
+<select name="gender" required>
+<option value="">-- Select Gender --</option>
+<option {% if bus.gender == "Male" %}selected{% endif %}>Male</option>
+<option {% if bus.gender == "Female" %}selected{% endif %}>Female</option>
+<option {% if bus.gender == "Other" %}selected{% endif %}>Other</option>
+</select>
+
+<!-- Start From -->
+<select name="start_from" required>
+<option value="">-- Start From (District) --</option>
+<option {% if bus.start_from == "Ariyalur" %}selected{% endif %}>Ariyalur</option>
+<option {% if bus.start_from == "Chengalpattu" %}selected{% endif %}>Chengalpattu</option>
+<option {% if bus.start_from == "Chennai" %}selected{% endif %}>Chennai</option>
+<option {% if bus.start_from == "Coimbatore" %}selected{% endif %}>Coimbatore</option>
+<option {% if bus.start_from == "Cuddalore" %}selected{% endif %}>Cuddalore</option>
+<option {% if bus.start_from == "Dharmapuri" %}selected{% endif %}>Dharmapuri</option>
+<option {% if bus.start_from == "Dindigul" %}selected{% endif %}>Dindigul</option>
+<option {% if bus.start_from == "Erode" %}selected{% endif %}>Erode</option>
+<option {% if bus.start_from == "Kallakurichi" %}selected{% endif %}>Kallakurichi</option>
+<option {% if bus.start_from == "Kanchipuram" %}selected{% endif %}>Kanchipuram</option>
+<option {% if bus.start_from == "Kanyakumari" %}selected{% endif %}>Kanyakumari</option>
+<option {% if bus.start_from == "Karur" %}selected{% endif %}>Karur</option>
+<option {% if bus.start_from == "Krishnagiri" %}selected{% endif %}>Krishnagiri</option>
+<option {% if bus.start_from == "Madurai" %}selected{% endif %}>Madurai</option>
+<option {% if bus.start_from == "Mayiladuthurai" %}selected{% endif %}>Mayiladuthurai</option>
+<option {% if bus.start_from == "Nagapattinam" %}selected{% endif %}>Nagapattinam</option>
+<option {% if bus.start_from == "Namakkal" %}selected{% endif %}>Namakkal</option>
+<option {% if bus.start_from == "Nilgiris" %}selected{% endif %}>Nilgiris</option>
+<option {% if bus.start_from == "Perambalur" %}selected{% endif %}>Perambalur</option>
+<option {% if bus.start_from == "Pudukkottai" %}selected{% endif %}>Pudukkottai</option>
+<option {% if bus.start_from == "Ramanathapuram" %}selected{% endif %}>Ramanathapuram</option>
+<option {% if bus.start_from == "Ranipet" %}selected{% endif %}>Ranipet</option>
+<option {% if bus.start_from == "Salem" %}selected{% endif %}>Salem</option>
+<option {% if bus.start_from == "Sivagangai" %}selected{% endif %}>Sivagangai</option>
+<option {% if bus.start_from == "Tenkasi" %}selected{% endif %}>Tenkasi</option>
+<option {% if bus.start_from == "Thanjavur" %}selected{% endif %}>Thanjavur</option>
+<option {% if bus.start_from == "Theni" %}selected{% endif %}>Theni</option>
+<option {% if bus.start_from == "Thoothukudi" %}selected{% endif %}>Thoothukudi</option>
+<option {% if bus.start_from == "Tiruchirappalli" %}selected{% endif %}>Tiruchirappalli</option>
+<option {% if bus.start_from == "Tirunelveli" %}selected{% endif %}>Tirunelveli</option>
+<option {% if bus.start_from == "Tirupathur" %}selected{% endif %}>Tirupathur</option>
+<option {% if bus.start_from == "Tiruppur" %}selected{% endif %}>Tiruppur</option>
+<option {% if bus.start_from == "Tiruvallur" %}selected{% endif %}>Tiruvallur</option>
+<option {% if bus.start_from == "Tiruvannamalai" %}selected{% endif %}>Tiruvannamalai</option>
+<option {% if bus.start_from == "Tiruvarur" %}selected{% endif %}>Tiruvarur</option>
+<option {% if bus.start_from == "Vellore" %}selected{% endif %}>Vellore</option>
+<option {% if bus.start_from == "Viluppuram" %}selected{% endif %}>Viluppuram</option>
+<option {% if bus.start_from == "Virudhunagar" %}selected{% endif %}>Virudhunagar</option>
+</select>
+
+<!-- Stop To -->
+<select name="stop_to" required>
+<option value="">-- Stop To (District) --</option>
+<option {% if bus.stop_to == "Ariyalur" %}selected{% endif %}>Ariyalur</option>
+<option {% if bus.stop_to == "Chengalpattu" %}selected{% endif %}>Chengalpattu</option>
+<option {% if bus.stop_to == "Chennai" %}selected{% endif %}>Chennai</option>
+<option {% if bus.stop_to == "Coimbatore" %}selected{% endif %}>Coimbatore</option>
+<option {% if bus.stop_to == "Cuddalore" %}selected{% endif %}>Cuddalore</option>
+<option {% if bus.stop_to == "Dharmapuri" %}selected{% endif %}>Dharmapuri</option>
+<option {% if bus.stop_to == "Dindigul" %}selected{% endif %}>Dindigul</option>
+<option {% if bus.stop_to == "Erode" %}selected{% endif %}>Erode</option>
+<option {% if bus.stop_to == "Kallakurichi" %}selected{% endif %}>Kallakurichi</option>
+<option {% if bus.stop_to == "Kanchipuram" %}selected{% endif %}>Kanchipuram</option>
+<option {% if bus.stop_to == "Kanyakumari" %}selected{% endif %}>Kanyakumari</option>
+<option {% if bus.stop_to == "Karur" %}selected{% endif %}>Karur</option>
+<option {% if bus.stop_to == "Krishnagiri" %}selected{% endif %}>Krishnagiri</option>
+<option {% if bus.stop_to == "Madurai" %}selected{% endif %}>Madurai</option>
+<option {% if bus.stop_to == "Mayiladuthurai" %}selected{% endif %}>Mayiladuthurai</option>
+<option {% if bus.stop_to == "Nagapattinam" %}selected{% endif %}>Nagapattinam</option>
+<option {% if bus.stop_to == "Namakkal" %}selected{% endif %}>Namakkal</option>
+<option {% if bus.stop_to == "Nilgiris" %}selected{% endif %}>Nilgiris</option>
+<option {% if bus.stop_to == "Perambalur" %}selected{% endif %}>Perambalur</option>
+<option {% if bus.stop_to == "Pudukkottai" %}selected{% endif %}>Pudukkottai</option>
+<option {% if bus.stop_to == "Ramanathapuram" %}selected{% endif %}>Ramanathapuram</option>
+<option {% if bus.stop_to == "Ranipet" %}selected{% endif %}>Ranipet</option>
+<option {% if bus.stop_to == "Salem" %}selected{% endif %}>Salem</option>
+<option {% if bus.stop_to == "Sivagangai" %}selected{% endif %}>Sivagangai</option>
+<option {% if bus.stop_to == "Tenkasi" %}selected{% endif %}>Tenkasi</option>
+<option {% if bus.stop_to == "Thanjavur" %}selected{% endif %}>Thanjavur</option>
+<option {% if bus.stop_to == "Theni" %}selected{% endif %}>Theni</option>
+<option {% if bus.stop_to == "Thoothukudi" %}selected{% endif %}>Thoothukudi</option>
+<option {% if bus.stop_to == "Tiruchirappalli" %}selected{% endif %}>Tiruchirappalli</option>
+<option {% if bus.stop_to == "Tirunelveli" %}selected{% endif %}>Tirunelveli</option>
+<option {% if bus.stop_to == "Tirupathur" %}selected{% endif %}>Tirupathur</option>
+<option {% if bus.stop_to == "Tiruppur" %}selected{% endif %}>Tiruppur</option>
+<option {% if bus.stop_to == "Tiruvallur" %}selected{% endif %}>Tiruvallur</option>
+<option {% if bus.stop_to == "Tiruvannamalai" %}selected{% endif %}>Tiruvannamalai</option>
+<option {% if bus.stop_to == "Tiruvarur" %}selected{% endif %}>Tiruvarur</option>
+<option {% if bus.stop_to == "Vellore" %}selected{% endif %}>Vellore</option>
+<option {% if bus.stop_to == "Viluppuram" %}selected{% endif %}>Viluppuram</option>
+<option {% if bus.stop_to == "Virudhunagar" %}selected{% endif %}>Virudhunagar</option>
+</select>
+
+<input name="amount" value="{{bus.amount}}" required>
+
+<button>Update</button>
+<a href="/">Back</a>
+</form>
+
+</body>
+</html>
